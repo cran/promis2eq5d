@@ -1,0 +1,38 @@
+Package: promis2eq5d
+Title: Map 'PROMIS' Profiles to 'EQ-5D' Utilities with Uncertainty
+URL: https://github.com/alepigna12/promis2eq5d
+BugReports: https://github.com/alepigna12/promis2eq5d/issues
+Version: 0.1.0
+Authors@R: c(
+    person("Alessio", "Pignatelli", email = "apignat1@jh.edu", role = c("aut", "cre", "cph"),
+           comment = c(ORCID = "0009-0005-5728-0001")),
+    person("Davide", "Boccaccio", role = c("aut", "cph"),
+           comment = c(ORCID = "0009-0003-5654-5907")))
+Description: Predicts 'EQ-5D-5L' utilities and dimension responses from 'PROMIS-29'
+    health survey profiles for any country value set in the 'eq5d' package.
+    Supports mean, individual-draw and cohort-draw prediction modes. The
+    models are trained on the data of Fischer (2021) <doi:10.7910/DVN/FNYYQR>.
+    Direct methods include censored least absolute deviations (Powell (1984)
+    <doi:10.1016/0304-4076(84)90004-6>) and the specification of Klapproth et
+    al. (2020) <doi:10.1186/s12955-020-01629-0>; prediction intervals follow
+    the CV+ method of Barber et al. (2021) <doi:10.1214/20-AOS1965>.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+LazyDataCompression: xz
+Depends: R (>= 4.1.0)
+Imports: eq5d (>= 0.17.0), splines, stats, tools, utils, withr
+Suggests: glmnet, knitr, MASS, Matrix, ordinal, pbivnorm, quantreg,
+        rmarkdown, testthat (>= 3.2.0), tibble, xgboost (>= 3.2.1.1)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
+NeedsCompilation: no
+Packaged: 2026-11-15 22:59:17 UTC; Alessio
+Author: Alessio Pignatelli [aut, cre, cph] (ORCID:
+    <https://orcid.org/0009-0005-5728-0001>),
+  Davide Boccaccio [aut, cph] (ORCID:
+    <https://orcid.org/0009-0003-5654-5907>)
+Maintainer: Alessio Pignatelli <apignat1@jh.edu>
+Repository: CRAN
+Date/Publication: 2026-12-09 09:10:02 UTC

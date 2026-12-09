@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Methods</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Methods</h1>
+
+
+
+<p>This vignette describes the models behind
+<code>predict_eq5d()</code>: the four mapping methods, the predictor
+sets, how each family of methods reaches a country’s value set, how the
+draws are made and corrected, the conformal intervals, and where the
+shipped fits come from. For a worked example see
+<code>vignette(&quot;promis2eq5d&quot;)</code>.</p>
+<p>Notation: <span class="math inline">\(x\)</span> is a person’s
+predictors, <span class="math inline">\(s = (s_1, \dots, s_5)\)</span>
+an EQ-5D-5L health state with levels 1 to 5 on the dimensions mobility
+(MO), self-care (SC), usual activities (UA), pain/discomfort (PD) and
+anxiety/depression (AD), and <span class="math inline">\(u_c(s)\)</span>
+the utility of state <span class="math inline">\(s\)</span> under the
+value set of country <span class="math inline">\(c\)</span>. Each value
+set covers the 3,125 states, with <span class="math inline">\(u_c(11111)
+= 1\)</span> and lowest value <span class="math inline">\(\ell_c\)</span>.</p>
+<div id="two-families-of-methods" class="section level2">
+<h2>Two families of methods</h2>
+<p>A <strong>response method</strong> predicts the distribution of the
+five dimension responses given <span class="math inline">\(x\)</span>. A
+profile or a distribution over profiles can be scored under any value
+set, so one fit serves every country. A <strong>direct method</strong>
+predicts the utility on the scale of one value set. The package ships
+two methods of each family:</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Family</th>
+<th>Model</th>
+<th>Predictor sets, in order of preference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>R06_mvop_dim</code> (default response)</td>
+<td>response</td>
+<td>multivariate ordered probit</td>
+<td>S1, S3, S2, S4</td>
+</tr>
+<tr class="even">
+<td><code>R09_chain</code></td>
+<td>response</td>
+<td>classifier chain of gradient-boosted trees</td>
+<td>S3, S1, S4, S2</td>
+</tr>
+<tr class="odd">
+<td><code>D03_clad</code> (default direct)</td>
+<td>direct</td>
+<td>censored least absolute deviations</td>
+<td>S3, S4, S1, S2</td>
+</tr>
+<tr class="even">
+<td><code>D12_klapproth</code></td>
+<td>direct</td>
+<td>the Klapproth et al. (2020) regression, refitted</td>
+<td>S3K</td>
+</tr>
+</tbody>
+</table>
+<p>With neither <code>family</code> nor <code>method</code>,
+<code>predict_eq5d()</code> uses <code>R06_mvop_dim</code>; with
+<code>family = &quot;direct&quot;</code> only, <code>D03_clad</code>.</p>
+</div>
+<div id="response-methods" class="section level2">
+<h2>Response methods</h2>
+<div id="r06_mvop_dim-multivariate-ordered-probit" class="section level3">
+<h3>R06_mvop_dim: multivariate ordered probit</h3>
+<p>Each dimension <span class="math inline">\(j\)</span> has a latent
+variable <span class="math inline">\(y_j^* = x_j^\top \beta_j +
+\epsilon_j\)</span> and response <span class="math inline">\(s_j =
+l\)</span> when <span class="math inline">\(\alpha_{j,l-1} &lt; y_j^*
+\leq \alpha_{j,l}\)</span>, so that</p>
+<p><span class="math display">\[
+P(s_j \leq l \mid x) = \Phi(\alpha_{j,l} - x_j^\top \beta_j),
+\quad (\epsilon_1, \dots, \epsilon_5) \sim N(0, R),
+\]</span></p>
+<p>with ordered thresholds <span class="math inline">\(\alpha_{j,1} &lt;
+\dots &lt; \alpha_{j,4}\)</span> (the outer thresholds <span class="math inline">\(\alpha_{j,0}\)</span> and <span class="math inline">\(\alpha_{j,5}\)</span> are minus and plus infinity)
+and a <span class="math inline">\(5 \times 5\)</span> correlation matrix
+<span class="math inline">\(R\)</span> that is the same for everyone.
+The correlations let the model reproduce how the five responses go
+together.</p>
+<p>Each dimension has its own predictors <span class="math inline">\(x_j\)</span>, chosen from the PROMIS domains that
+relate to it:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>PROMIS predictors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MO</td>
+<td>physical function, pain interference, pain intensity</td>
+</tr>
+<tr class="even">
+<td>SC</td>
+<td>physical function</td>
+</tr>
+<tr class="odd">
+<td>UA</td>
+<td>ability to participate in social roles and activities, physical
+function, fatigue, pain interference</td>
+</tr>
+<tr class="even">
+<td>PD</td>
+<td>pain interference, pain intensity</td>
+</tr>
+<tr class="odd">
+<td>AD</td>
+<td>anxiety, depression</td>
+</tr>
+</tbody>
+</table>
+<p>On the item sets (S1, S2) these are the domain’s items, entered as
+numbers 1 to 5; on the T-score sets (S3, S4) the domain T-scores,
+entered linearly. Age and sex enter every dimension in S1 and S3. Sleep
+disturbance is not used.</p>
+<p>The model is estimated by pairwise likelihood: the sum, over the ten
+pairs of dimensions and over persons, of the log of the bivariate normal
+probability of the observed pair of responses. The estimator is iterated
+two-stage. It starts from a separate ordered probit for each dimension
+and, given those, each correlation. It then alternates updates of each
+dimension’s thresholds and coefficients with updates of the
+correlations, and stops when a round improves the objective by less than
+a tolerance, or after ten rounds. A correlation matrix that is not
+positive definite is replaced by the nearest one that is.</p>
+<p><strong>Mean utility.</strong> The value set is split into its
+least-squares additive part and a remainder, <span class="math inline">\(u_c(s) = a_c - \sum_j d_c(j, s_j) +
+r_c(s)\)</span>, so that</p>
+<p><span class="math display">\[
+E[U \mid x] = a_c - \sum_{j=1}^{5} \sum_{l=1}^{5} P(s_j = l \mid x)\,
+d_c(j, l)
+  + E[r_c(s) \mid x].
+\]</span></p>
+<p>The first part is exact, from the five marginal distributions. The
+remainder term is the mean over 2,000 simulated profiles; it is zero,
+and the mean is exact, for an additive value set.</p>
+</div>
+<div id="r09_chain-classifier-chain" class="section level3">
+<h3>R09_chain: classifier chain</h3>
+<p>The joint distribution of the profile is factorized in the fixed
+order PD, MO, UA, SC, AD:</p>
+<p><span class="math display">\[
+P(s \mid x) = P(s_{PD} \mid x)\, P(s_{MO} \mid x, s_{PD})\,
+  P(s_{UA} \mid x, s_{PD}, s_{MO})\, P(s_{SC} \mid x, s_{PD}, s_{MO},
+s_{UA})\,
+  P(s_{AD} \mid x, s_{PD}, s_{MO}, s_{UA}, s_{SC}).
+\]</span></p>
+<p>Each factor is a multiclass gradient-boosted tree classifier
+(‘xgboost’) with all the predictors of the set plus the levels of the
+earlier dimensions as numeric predictors; in training these are the
+respondents’ observed levels. One hyperparameter configuration (learning
+rate, tree depth, row and column subsampling, minimum child weight and
+number of rounds), chosen by cross-validation from 30 random-search
+configurations, applies to all five classifiers. Profiles are simulated
+dimension by dimension in the chain order, and the mean utility is the
+mean of 2,000 simulated profiles scored under the value set.</p>
+</div>
+</div>
+<div id="direct-methods" class="section level2">
+<h2>Direct methods</h2>
+<div id="d03_clad-censored-least-absolute-deviations" class="section level3">
+<h3>D03_clad: censored least absolute deviations</h3>
+<p>The utility is modeled as a median regression censored above at full
+health,</p>
+<p><span class="math display">\[
+U = \min(x^\top \beta + e, 1), \quad \text{median}(e \mid x) = 0,
+\]</span></p>
+<p>and <span class="math inline">\(\beta\)</span> is estimated by
+Powell’s (1984) estimator: <span class="math inline">\(\hat\beta\)</span> is the value of <span class="math inline">\(\beta\)</span> that minimizes</p>
+<p><span class="math display">\[
+\sum_i |y_i - \min(x_i^\top \beta, 1)| .
+\]</span></p>
+<p>The model predicts the censored median <span class="math inline">\(\min(x^\top \hat\beta, 1)\)</span>, which is not
+the mean <span class="math inline">\(E[U \mid x]\)</span>. The form of
+<span class="math inline">\(x\)</span> is chosen by cross-validation
+from a small set. On the item sets it is the predictors as numbers, or
+item dummies and the other predictors, with columns selected by a lasso
+and then refitted by CLAD. On the T-score sets the T-scores (and age,
+where the set has it) enter linearly, with their squares, or as natural
+cubic splines, and in S3 there is also the spline form with interactions
+of age with physical function and with pain interference; pain intensity
+and sex enter linearly. The form is chosen separately for each set and
+for each of the three shipped value sets.</p>
+<p>CLAD has no predictive distribution. Its draws are residual draws:
+the prediction <span class="math inline">\(\hat\mu\)</span> plus a
+residual sampled from the out-of-fold residuals of the training
+respondents whose out-of-fold predictions fall in the same decile as
+<span class="math inline">\(\hat\mu\)</span> (for a bootstrap fit, among
+the respondents in its resample).</p>
+</div>
+<div id="d12_klapproth-the-klapproth-et-al.-2020-regression" class="section level3">
+<h3>D12_klapproth: the Klapproth et al. (2020) regression</h3>
+<p>D12 refits the specification of Klapproth et al. (2020) on the
+training data. The candidate predictors are age, sex and, for each of
+the seven T-scores <span class="math inline">\(T_k\)</span>, the terms
+<span class="math inline">\(T_k\)</span>, <span class="math inline">\(T_k^2\)</span> and <span class="math inline">\(T_k^3\)</span>: 23 terms in all. The terms are
+selected by backward stepwise regression with the BIC penalty, with no
+hierarchy constraint, and the model is</p>
+<p><span class="math display">\[
+U = x^\top \beta + \epsilon, \quad \epsilon \sim N(0, \sigma^2),
+\]</span></p>
+<p>with <span class="math inline">\(\sigma\)</span> the residual
+standard deviation of the selected model. The selection is part of the
+fit, so it is repeated in every fold fit and every bootstrap fit. Pain
+intensity is not a candidate, as in the paper, so D12 uses its own
+predictor set S3K. The published coefficients are not included in the
+package.</p>
+</div>
+</div>
+<div id="predictor-sets" class="section level2">
+<h2>Predictor sets</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Set</th>
+<th>Predictors</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>the 28 items, pain intensity, age, sex</td>
+<td>R06, R09, D03</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>the 28 items, pain intensity</td>
+<td>R06, R09, D03</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>the 7 T-scores, pain intensity, age, sex</td>
+<td>R06, R09, D03</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>the 7 T-scores, pain intensity</td>
+<td>R06, R09, D03</td>
+</tr>
+<tr class="odd">
+<td>S3K</td>
+<td>the 7 T-scores, age, sex</td>
+<td>D12</td>
+</tr>
+</tbody>
+</table>
+<p>Each method uses the first set in its order of preference (table
+above) whose columns are all in the data; <code>set</code> forces a set.
+<code>p2e_columns()</code> lists the columns and the sets that use each
+one. The package contains no PROMIS T-score conversion table, so the
+T-score sets need T-score columns in the data, or a table supplied
+through <code>tscore_table</code> (see <code>?p2e_tscores</code>).</p>
+</div>
+<div id="how-each-family-reaches-a-country" class="section level2">
+<h2>How each family reaches a country</h2>
+<div id="response-methods-scoring" class="section level3">
+<h3>Response methods: scoring</h3>
+<p>A response method gives <span class="math inline">\(P(s \mid
+x)\)</span>, or sampled profiles, and these are scored under the target
+value set: the mean is <span class="math inline">\(E[U \mid x] = \sum_s
+P(s \mid x)\, u_c(s)\)</span> and each sampled profile is scored as
+<span class="math inline">\(u_c(s)\)</span>. This works for every value
+set in the ‘eq5d’ package and for a value set you supply.
+<code>retrain</code> has no effect.</p>
+</div>
+<div id="direct-methods-shipped-fits-crosswalk-or-refit" class="section level3">
+<h3>Direct methods: shipped fits, crosswalk or refit</h3>
+<p>The direct methods ship fits for France, Germany and the UK, each
+trained on all respondents with their observed profiles scored under
+that value set. For these three countries the fit is used directly.</p>
+<p>For any other country, with <code>retrain = FALSE</code> (the
+default), the prediction and each draw on a shipped value set <span class="math inline">\(X\)</span> are mapped to the target value set
+<span class="math inline">\(c\)</span> by an isotonic crosswalk <span class="math inline">\(g\)</span>: the non-decreasing function that
+minimizes</p>
+<p><span class="math display">\[
+\sum_{s} w_s (u_c(s) - g(u_X(s)))^2 ,
+\]</span></p>
+<p>where <span class="math inline">\(w_s\)</span> is the number of
+training respondents in state <span class="math inline">\(s\)</span>.
+States with the same value under <span class="math inline">\(X\)</span>
+are pooled before the fit, and the fitted function is anchored at <span class="math inline">\((\ell_X, \ell_c)\)</span> and <span class="math inline">\((1, 1)\)</span> where no training state lies at
+those ends. Between the fitted points <span class="math inline">\(g\)</span> interpolates linearly; beyond them it
+is constant, and the result is clamped to <span class="math inline">\([\ell_c, 1]\)</span>. By default <span class="math inline">\(X\)</span> is the one of the three shipped value
+sets whose crosswalk to <span class="math inline">\(c\)</span> has the
+lowest weighted root mean squared error over the 3,125 states, with the
+same weights; <code>crosswalk_from</code> chooses it instead. The
+package says in a message that a crosswalk was used, and from which
+value set.</p>
+<p>With <code>retrain = TRUE</code> the method is refitted on the
+shipped training data rescored under the target value set. The refit
+reuses the variant selected for the shipped UK fit, the same folds and
+the same seed, with no new cross-validation. What is refitted depends on
+the call:</p>
+<ul>
+<li>in mean mode, the point fit; D03 also needs its out-of-fold
+residuals, so its point fit includes ten fold fits;</li>
+<li>with <code>interval = TRUE</code>, also the ten fold fits for the
+conformal interval (for D03 these are the same fold fits);</li>
+<li>in the draw modes, also the bootstrap fits: <code>boot</code> of
+them (by default all 200 of the shipped fit). <code>boot</code> has no
+effect in mean mode.</li>
+</ul>
+<p>Refits are slow. The measured times of the training run, on one core
+of a computing cluster, give an idea. For D03 the point and fold fits
+took 8 to 24 minutes per set and value set, and a batch of 25 bootstrap
+fits took up to an hour, so a D03 refit with all 200 bootstrap fits
+takes several hours. With <code>boot = 20</code> the bootstrap part is a
+tenth of that, which is enough for a quick look at the draws, although
+fewer bootstrap fits describe the parameter uncertainty less well. D12
+refits take minutes. D03 refits need the ‘quantreg’ and ‘glmnet’
+packages. A refit on a T-score set (S3, S4 or S3K) needs
+<code>tscore_table</code>, because the shipped training data have no
+T-scores. In an interactive session the package offers to save the
+refitted models in a user cache folder, from where a later identical
+call reads them.</p>
+</div>
+</div>
+<div id="draws-and-corrections" class="section level2">
+<h2>Draws and corrections</h2>
+<div id="draws" class="section level3">
+<h3>Draws</h3>
+<p>In the draw modes, draw <span class="math inline">\(d\)</span> of a
+call uses bootstrap fit <span class="math inline">\(b(d) = ((d - 1) \
+\text{mod}\ B) + 1\)</span> for every row, group and time point, where
+<span class="math inline">\(B\)</span> is the number of bootstrap fits.
+Within that fit, a response method samples one profile and scores it; a
+direct method draws from the fit’s predictive distribution and applies
+any crosswalk, with the corrections below. The draws therefore carry
+both parameter uncertainty and individual variation, and, because <span class="math inline">\(b(d)\)</span> depends only on <span class="math inline">\(d\)</span>, the draws are aligned across groups
+and time points within a call and across separate calls with the same
+<code>draws</code>. Cohort mode averages each draw over the members of
+each group.</p>
+<p>With <code>id</code> and <code>within_id = &quot;common&quot;</code>, rows with
+the same <code>id</code> share their individual random numbers within
+each draw, so a person’s errors are perfectly rank-correlated across
+rows. With <code>within_id = &quot;independent&quot;</code> (the default) they are
+independent. The training data are cross-sectional, so the true
+correlation cannot be estimated; <code>&quot;common&quot;</code> is a sensitivity
+analysis.</p>
+</div>
+<div id="corrections-for-the-direct-methods" class="section level3">
+<h3>Corrections for the direct methods</h3>
+<p>The draws of both direct methods, as the methods were published, have
+known flaws. <code>draw_type = &quot;corrected&quot;</code> (the default) corrects
+them: for D12 so that the draws’ mean equals the clamped point
+prediction, and for D03 so that no draw falls in the gap between full
+health and the next-best state, which keeps the draws’ mean.
+<code>draw_type = &quot;as_published&quot;</code> returns them as published and
+warns once per call. Each correction is made within each bootstrap fit
+<span class="math inline">\(b\)</span>; for D12 it is made around that
+fit’s own prediction <span class="math inline">\(\hat\mu_b\)</span>.</p>
+<p><strong>D12.</strong> As published, the draws are <span class="math inline">\(\hat\mu_b + \sigma_b z\)</span> with <span class="math inline">\(z \sim
+N(0, 1)\)</span>, clamped to <span class="math inline">\([\ell,
+1]\)</span>. Clamping at full health moves their mean below the point
+prediction, and cohort intervals under-cover. The corrected draws are
+<span class="math inline">\(\min(\max(m + \sigma_b z, \ell),
+1)\)</span>, with the location <span class="math inline">\(m\)</span>
+chosen so that their mean equals the clamped prediction <span class="math inline">\(\tilde\mu_b = \min(\max(\hat\mu_b, \ell),
+1)\)</span>:</p>
+<p><span class="math display">\[
+E[\min(\max(m + \sigma_b Z, \ell), 1)]
+  = \ell\,\Phi(a) + (1 - \Phi(c)) + m(\Phi(c) - \Phi(a))
+  + \sigma_b(\phi(a) - \phi(c)) = \tilde\mu_b,
+\]</span></p>
+<p>with <span class="math inline">\(a = (\ell - m)/\sigma_b\)</span> and
+<span class="math inline">\(c = (1 - m)/\sigma_b\)</span>, solved for
+<span class="math inline">\(m\)</span> by a one-dimensional root search.
+When <span class="math inline">\(\tilde\mu_b\)</span> is at a bound, the
+draws are a point mass at that bound.</p>
+<p><strong>D03.</strong> As published, many residual draws fall in the
+gap between the best state below full health, with utility <span class="math inline">\(b_c = \max\{u_c(s) : u_c(s) &lt; 1\}\)</span>, and
+1, where no state lies. The correction rounds each draw <span class="math inline">\(u\)</span> in the gap, <span class="math inline">\(b_c &lt; u &lt; 1\)</span>, to 1 with probability
+<span class="math inline">\((u - b_c)/(1 - b_c)\)</span> and to <span class="math inline">\(b_c\)</span> otherwise. This keeps the mean in
+expectation and empties the gap. It does not fully restore the share of
+respondents in full health; use a response method when that share
+matters.</p>
+<p>For a crosswalked country the order is: draw on the shipped value
+set’s scale (for D12 with the correction on that scale’s bounds),
+crosswalk each draw, and then, for D03, round the gap on the target
+value set’s scale.</p>
+</div>
+<div id="mean-mode" class="section level3">
+<h3>Mean mode</h3>
+<p>The mean-mode utility of each method is:</p>
+<ul>
+<li><strong>R06</strong>: the exact mean above (with a Monte Carlo
+remainder for a value set that is not additive).</li>
+<li><strong>R09</strong>: the mean of 2,000 simulated profiles.</li>
+<li><strong>D03</strong>: with <code>statistic = &quot;mean&quot;</code>
+(default), the mean of 2,000 corrected residual draws of the point fit
+(crosswalked when needed), so that mean mode agrees with cohort means;
+with <code>statistic = &quot;median&quot;</code>, the censored median <span class="math inline">\(\min(x^\top \hat\beta, 1)\)</span>, which is the
+method’s own point prediction (crosswalked when needed).</li>
+<li><strong>D12</strong>: for a shipped value set, the clamped
+prediction <span class="math inline">\(\tilde\mu\)</span>, which is the
+mean of the corrected draws. For a crosswalked country, the mean of the
+crosswalked draws, <span class="math inline">\(E[g(\text{draw})]\)</span>, by Monte Carlo; this
+differs from <span class="math inline">\(g(\tilde\mu)\)</span> because
+<span class="math inline">\(g\)</span> is not linear.</li>
+</ul>
+<p>For D03 and D12, <code>draw_type = &quot;as_published&quot;</code> makes mean
+mode return the clamped (and crosswalked) point prediction of the method
+instead.</p>
+</div>
+</div>
+<div id="conformal-intervals" class="section level2">
+<h2>Conformal intervals</h2>
+<p><code>interval = TRUE</code> adds a CV+ prediction interval (Barber
+et al. 2021) in mean mode. The training data are split into <span class="math inline">\(K = 10\)</span> folds, and <span class="math inline">\(\hat\mu_{-k}\)</span> is the model fitted without
+fold <span class="math inline">\(k\)</span>. For training respondent
+<span class="math inline">\(i\)</span> in fold <span class="math inline">\(k(i)\)</span>, the out-of-fold residual is <span class="math inline">\(R_i = |y_i - \hat\mu_{-k(i)}(x_i)|\)</span>. For a
+new person with predictors <span class="math inline">\(x\)</span> and
+<span class="math inline">\(\alpha = 1 - \text{level}\)</span>, the
+interval is</p>
+<p><span class="math display">\[
+\left[\, q^-_{\alpha}\{\hat\mu_{-k(i)}(x) - R_i\},\;
+  q^+_{1-\alpha}\{\hat\mu_{-k(i)}(x) + R_i\} \,\right],
+\]</span></p>
+<p>where, with the <span class="math inline">\(n\)</span> values sorted
+in increasing order, <span class="math inline">\(q^-_\alpha\)</span> is
+the value at position <span class="math inline">\(\lfloor \alpha (n + 1)
+\rfloor\)</span> and <span class="math inline">\(q^+_{1-\alpha}\)</span>
+the value at position <span class="math inline">\(\lceil (1 - \alpha)(n
++ 1) \rceil\)</span>. The interval is capped to <span class="math inline">\([\ell_c, 1]\)</span>.</p>
+<p>The package ships the ten fold fits of each method, and the residuals
+are recomputed under the target value set at run time. The outcome <span class="math inline">\(y_i\)</span> is the respondent’s observed profile
+scored under the target value set. For a response method, <span class="math inline">\(\hat\mu_{-k}(x)\)</span> is the fold fit’s mean
+utility under that value set, and the out-of-fold prediction of a
+training respondent is the mean of 50 profiles simulated from their fold
+fit and scored under it. For a direct method, the predictions are the
+fold fits’ point predictions, clamped and crosswalked when needed. So
+the D03 interval is centered on the censored median, not on the
+mean-mode value, and the interval of a crosswalked D12 is centered on
+<span class="math inline">\(g(\hat\mu)\)</span>, not on <span class="math inline">\(E[g(\text{draw})]\)</span>.</p>
+<p>The intervals are per person; uncertainty about a group mean comes
+from cohort mode. Interval coverage for a value set never seen in
+training relies on exchangeability.</p>
+</div>
+<div id="bootstrap-parameter-uncertainty" class="section level2">
+<h2>Bootstrap parameter uncertainty</h2>
+<p>The parameter uncertainty in the draws comes from bootstrap fits: the
+method refitted, with the selected variant, on resamples of the training
+data drawn within each country. The shipped fits have <span class="math inline">\(B = 200\)</span> bootstrap fits for R06, D03 and
+D12, and <span class="math inline">\(B = 50\)</span> for R09. A
+bootstrap fit that fails or does not converge is replaced by a further
+attempt, until <span class="math inline">\(B\)</span> fits have
+converged or <span class="math inline">\(2B\)</span> attempts have been
+made. The number of attempts and of failures is stored with the fits. In
+the draw modes <code>print()</code> shows them as
+<code>bootstrap fits: &lt;converged&gt; of &lt;attempted&gt; converged</code>,
+and <code>summary()</code> carries them as the attributes
+<code>boot_attempted</code> and <code>boot_failed</code>. Draws and
+intervals are conditional on convergence, which may make them optimistic
+when many attempts failed.</p>
+</div>
+<div id="reproducibility" class="section level2">
+<h2>Reproducibility</h2>
+<p><code>seed</code> makes the draws reproducible. The draws are made
+under that seed with the random number generator kinds fixed
+(Mersenne-Twister, Inversion and Rejection), so the same seed gives the
+same draws whatever <code>RNGkind()</code> is set in the session, and
+the session’s own random stream is left unchanged. Without
+<code>seed</code>, the draws use the session’s random stream.</p>
+<p>Mean-mode values from Monte Carlo methods (the D03 mean, crosswalked
+D12, R09, and R06 under value sets with a non-additive remainder) use a
+fixed internal seed, so they are reproducible for the same data. They
+depend on the other rows in the call by Monte Carlo error, about
+0.002.</p>
+<p>Separate calls are aligned by <code>draws</code>: draw <span class="math inline">\(d\)</span> uses the same bootstrap fit in every
+call with the same <code>draws</code>, whatever the seed. Give separate
+calls different seeds (or none): with the same <code>seed</code>, rows
+in the same position of two calls share their individual random numbers,
+which understates the uncertainty of differences between them. One call
+with <code>group</code> avoids the issue.</p>
+</div>
+<div id="shipped-fits-and-provenance" class="section level2">
+<h2>Shipped fits and provenance</h2>
+<p>The fits are trained on the data of Fischer (2021): 4,512
+general-population respondents in France, Germany and the UK, with their
+PROMIS-29 responses and EQ-5D-5L profiles (Harvard Dataverse, <a href="doi:10.7910/DVN/FNYYQR" class="uri">doi:10.7910/DVN/FNYYQR</a>,
+CC0). The data ship with the package as <code>p2e_training</code>. For
+each method and predictor set, and for the direct methods each of the
+three value sets, the training run:</p>
+<ol style="list-style-type: decimal">
+<li>chose the variant by 10-fold cross-validation (folds stratified by
+country and utility band): the variant with the lowest out-of-fold mean
+absolute error, with variants within 0.0005 of it treated as tied and
+the tie broken by the mean negative log-probability of the observed
+profile (response methods) or the mean continuous ranked probability
+score of the draws (direct methods); R06 and D12 have a single
+variant;</li>
+<li>fitted the point fit on all respondents;</li>
+<li>fitted the ten fold fits and stored the out-of-fold
+predictions;</li>
+<li>fitted the bootstrap fits.</li>
+</ol>
+<p>The fits were made on a computing cluster in one run (12 November
+2026, at repository commit <code>5cf55cb</code>). Each fit records the
+data DOI, the seeds, the repository commit, the version of the research
+code it was ported from, the selected variant and the R and package
+versions. The fits store only what prediction needs (coefficients,
+thresholds, correlation matrices, residual pools, selected terms and
+boosted trees (R09), plus the training respondents’ observed EQ-5D
+profiles, state counts and fold assignments, which the conformal
+intervals and the crosswalk use), not the model objects or the training
+predictors.</p>
+<p>The <code>R06_mvop_dim</code>, <code>D03_clad</code> and
+<code>D12_klapproth</code> fits are installed with the package. The
+<code>R09_chain</code> fits are large (about 106 MB per predictor set)
+and are archived on Zenodo (<a href="doi:10.5281/zenodo.24199380" class="uri">doi:10.5281/zenodo.24199380</a>);
+<code>p2e_download()</code> downloads them and checks each file against
+its published checksum.</p>
+<p>Fits on the T-score sets learn their parameters (for example spline
+knots and tree split points) from the training T-scores, so some stored
+parameter values can equal values in a conversion table; the package
+contains no conversion table, and none is needed to use these fits.</p>
+</div>
+<div id="evaluation" class="section level2">
+<h2>Evaluation</h2>
+<p>The predictive performance of the methods is reported in the
+accompanying iHEA paper (forthcoming).</p>
+</div>
+<div id="references" class="section level2">
+<h2>References</h2>
+<p>Barber, R. F., Candès, E. J., Ramdas, A. and Tibshirani, R. J.
+(2021). Predictive inference with the jackknife+. <em>The Annals of
+Statistics</em>, 49(1), 486–507.</p>
+<p>Fischer, F. (2021). Representative PROMIS Profile 29 and EQ-5D Data
+from France, UK, and Germany. Harvard Dataverse. <a href="doi:10.7910/DVN/FNYYQR" class="uri">doi:10.7910/DVN/FNYYQR</a>.</p>
+<p>Klapproth, C. P., van Bebber, J., Sidey-Gibbons, C. J., Valderas, J.
+M., Leplege, A., Rose, M. and Fischer, F. (2020). Predicting EQ-5D-5L
+crosswalk from the PROMIS-29 profile for the United Kingdom, France, and
+Germany. <em>Health and Quality of Life Outcomes</em>, 18, 389. <a href="doi:10.1186/s12955-020-01629-0" class="uri">doi:10.1186/s12955-020-01629-0</a>.</p>
+<p>Powell, J. L. (1984). Least absolute deviations estimation for the
+censored regression model. <em>Journal of Econometrics</em>, 25(3),
+303–325.</p>
+</div>
+<div id="trademarks" class="section level2">
+<h2>Trademarks</h2>
+<p>EQ-5D™ is a trade mark of the EuroQol Research Foundation.</p>
+<p>PROMIS® is a registered trademark of the U.S. Department of Health
+and Human Services. This package is not affiliated with or endorsed by
+HHS, the PROMIS Health Organization, HealthMeasures or the EuroQol
+Research Foundation.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

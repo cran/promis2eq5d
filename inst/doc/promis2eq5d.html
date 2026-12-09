@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Getting started with promis2eq5d</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Getting started with promis2eq5d</h1>
+
+
+
+<p>promis2eq5d maps PROMIS-29 profiles to EQ-5D-5L utilities, with
+uncertainty. This vignette walks through one analysis: it reads the
+columns the package needs, predicts UK utilities in each of the three
+modes, and then uses the value set of another country. The models
+themselves are described in
+<code>vignette(&quot;methods&quot;, package = &quot;promis2eq5d&quot;)</code>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(promis2eq5d)</span></code></pre></div>
+<div id="the-data" class="section level2">
+<h2>The data</h2>
+<p>The package ships a small synthetic trial,
+<code>p2e_example_trial</code>: 300 persons in two arms
+(<code>&quot;control&quot;</code> and <code>&quot;treatment&quot;</code>), each observed at
+months 0, 6 and 12. The respondents are resampled from the UK rows of
+the training data and the treatment effect is made up, so it is not a
+real trial. This vignette uses the month-0 rows, one row per person.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>baseline <span class="ot">&lt;-</span> <span class="fu">subset</span>(p2e_example_trial, month <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">dim</span>(baseline)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; [1] 300  34</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">names</span>(baseline)</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;id&quot;            &quot;arm&quot;           &quot;month&quot;         &quot;PFA11&quot;        </span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt;  [5] &quot;PFA21&quot;         &quot;PFA23&quot;         &quot;PFA53&quot;         &quot;EDANX01&quot;      </span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;EDANX40&quot;       &quot;EDANX41&quot;       &quot;EDANX53&quot;       &quot;EDDEP04&quot;      </span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; [13] &quot;EDDEP06&quot;       &quot;EDDEP29&quot;       &quot;EDDEP41&quot;       &quot;HI7&quot;          </span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; [17] &quot;AN3&quot;           &quot;FATEXP41&quot;      &quot;FATEXP40&quot;      &quot;Sleep109&quot;     </span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; [21] &quot;Sleep116&quot;      &quot;Sleep20&quot;       &quot;Sleep44&quot;       &quot;SRPPER11_CaPS&quot;</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; [25] &quot;SRPPER18_CaPS&quot; &quot;SRPPER23_CaPS&quot; &quot;SRPPER46_CaPS&quot; &quot;PAININ9&quot;      </span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; [29] &quot;PAININ22&quot;      &quot;PAININ31&quot;      &quot;PAININ34&quot;      &quot;Global07&quot;     </span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a><span class="co">#&gt; [33] &quot;age&quot;           &quot;female&quot;</span></span></code></pre></div>
+</div>
+<div id="columns-and-predictor-sets" class="section level2">
+<h2>Columns and predictor sets</h2>
+<p><code>p2e_columns()</code> lists every column the package reads: the
+28 PROMIS-29 items under their HealthMeasures item IDs (integers 1 to 5,
+in PROMIS scoring orientation), the pain intensity item
+<code>Global07</code> (0 to 10), the seven domain T-scores, and age and
+sex. The last column shows which predictor sets use each column.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">p2e_columns</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">#&gt;           column internal      type                    range    required_by</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; 1          PFA11     P1_1      item                      1-5         S1, S2</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; 2          PFA21     P1_2      item                      1-5         S1, S2</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; 3          PFA23     P1_3      item                      1-5         S1, S2</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; 4          PFA53     P1_4      item                      1-5         S1, S2</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; 5        EDANX01     P2_1      item                      1-5         S1, S2</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; 6        EDANX40     P2_2      item                      1-5         S1, S2</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; 7        EDANX41     P2_3      item                      1-5         S1, S2</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt; 8        EDANX53     P2_4      item                      1-5         S1, S2</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; 9        EDDEP04     P3_1      item                      1-5         S1, S2</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; 10       EDDEP06     P3_2      item                      1-5         S1, S2</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; 11       EDDEP29     P3_3      item                      1-5         S1, S2</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; 12       EDDEP41     P3_4      item                      1-5         S1, S2</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; 13           HI7     P4_1      item                      1-5         S1, S2</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt; 14           AN3     P4_2      item                      1-5         S1, S2</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt; 15      FATEXP41     P4_3      item                      1-5         S1, S2</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt; 16      FATEXP40     P4_4      item                      1-5         S1, S2</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt; 17      Sleep109       P5      item                      1-5         S1, S2</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt; 18      Sleep116     P6_1      item                      1-5         S1, S2</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt; 19       Sleep20     P6_2      item                      1-5         S1, S2</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt; 20       Sleep44     P6_3      item                      1-5         S1, S2</span></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt; 21 SRPPER11_CaPS     P7_1      item                      1-5         S1, S2</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt; 22 SRPPER18_CaPS     P7_2      item                      1-5         S1, S2</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a><span class="co">#&gt; 23 SRPPER23_CaPS     P7_3      item                      1-5         S1, S2</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a><span class="co">#&gt; 24 SRPPER46_CaPS     P7_4      item                      1-5         S1, S2</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a><span class="co">#&gt; 25       PAININ9     P8_1      item                      1-5         S1, S2</span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a><span class="co">#&gt; 26      PAININ22     P8_2      item                      1-5         S1, S2</span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a><span class="co">#&gt; 27      PAININ31     P8_3      item                      1-5         S1, S2</span></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a><span class="co">#&gt; 28      PAININ34     P8_4      item                      1-5         S1, S2</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a><span class="co">#&gt; 29      Global07       P9      pain                     0-10 S1, S2, S3, S4</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a><span class="co">#&gt; 30          T_PF     T_PF    tscore                  numeric    S3, S4, S3K</span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a><span class="co">#&gt; 31         T_ANX    T_ANX    tscore                  numeric    S3, S4, S3K</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a><span class="co">#&gt; 32         T_DEP    T_DEP    tscore                  numeric    S3, S4, S3K</span></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a><span class="co">#&gt; 33         T_FAT    T_FAT    tscore                  numeric    S3, S4, S3K</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a><span class="co">#&gt; 34         T_SLP    T_SLP    tscore                  numeric    S3, S4, S3K</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a><span class="co">#&gt; 35          T_SR     T_SR    tscore                  numeric    S3, S4, S3K</span></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a><span class="co">#&gt; 36          T_PI     T_PI    tscore                  numeric    S3, S4, S3K</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a><span class="co">#&gt; 37           age      AGE covariate 18-100 (warning outside)    S1, S3, S3K</span></span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a><span class="co">#&gt; 38        female   female covariate                   0 or 1    S1, S3, S3K</span></span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a><span class="co">#&gt; 39           sex   female covariate         F/M, female/male    S1, S3, S3K</span></span></code></pre></div>
+<p>There are four predictor sets, plus one used by a single method:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Set</th>
+<th>Predictors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>items, pain intensity, age and sex</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>items and pain intensity</td>
+</tr>
+<tr class="odd">
+<td>S3</td>
+<td>T-scores, pain intensity, age and sex</td>
+</tr>
+<tr class="even">
+<td>S4</td>
+<td>T-scores and pain intensity</td>
+</tr>
+<tr class="odd">
+<td>S3K</td>
+<td>T-scores, age and sex (<code>D12_klapproth</code> only)</td>
+</tr>
+</tbody>
+</table>
+<p>You do not choose the set yourself. Each method has an order of
+preference among the sets, and <code>predict_eq5d()</code> uses the
+first set whose columns are all in your data. S1 is the default method’s
+first choice, and the example trial has its columns (the items,
+<code>Global07</code>, <code>age</code> and <code>female</code>), so the
+default method uses S1. The chosen set is reported in a message and
+stored with the result; <code>set = &quot;S2&quot;</code> (for example) forces a
+set. Nothing is imputed: a missing value in a column of the chosen set
+is an error that names the rows.</p>
+</div>
+<div id="mean-mode" class="section level2">
+<h2>Mean mode</h2>
+<p>The default mode returns one expected utility per row.
+<code>interval = TRUE</code> adds a CV+ conformal interval (90% by
+default; <code>level</code> changes it), and
+<code>dimensions = TRUE</code> adds the most likely level, 1 to 5, of
+each EQ-5D dimension (<code>MO</code> mobility, <code>SC</code>
+self-care, <code>UA</code> usual activities, <code>PD</code>
+pain/discomfort, <code>AD</code> anxiety/depression).
+<code>dimensions = TRUE</code> works with response methods only; with a
+direct method it is an error.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>uk <span class="ot">&lt;-</span> <span class="fu">predict_eq5d</span>(baseline, <span class="at">country =</span> <span class="st">&quot;UK&quot;</span>, <span class="at">interval =</span> <span class="cn">TRUE</span>, <span class="at">dimensions =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; Using predictor set S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>uk</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; &lt;p2e_result&gt; 300 rows</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; method: R06_mvop_dim</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; set: S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; value set: UK</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; route: response method, scored under the value set</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt; mode: mean</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; draws: none (mean mode)</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;   .row   utility     lower     upper MO SC UA PD AD</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; 1    1 0.9738329 0.8160175 1.0000000  1  1  1  1  1</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; 2    2 0.8486588 0.6912717 1.0000000  1  1  1  1  3</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; 3    3 0.7827892 0.6248882 0.9404247  1  1  1  2  3</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; 4    4 0.9163351 0.7586229 1.0000000  1  1  1  2  1</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; 5    5 0.9840176 0.8270169 1.0000000  1  1  1  1  1</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; 6    6 0.9309991 0.7738152 1.0000000  1  1  1  2  1</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; ... with 294 more rows</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="fu">summary</span>(uk)</span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt;     n      mean        sd        min       max</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; 1 300 0.8660063 0.1778029 -0.2131553 0.9888003</span></span></code></pre></div>
+<p>With neither <code>family</code> nor <code>method</code>, the package
+uses the default response method, <code>R06_mvop_dim</code>. A response
+method predicts the five dimension responses and scores them under the
+value set, so the same fits serve every country. The printed header
+records the method, the set, the value set, the route to the value set
+and the mode. The result is a data frame with these details in its
+attributes.</p>
+<p>The conformal interval is a per-person interval. It does not describe
+the uncertainty of a group mean; for that, use cohort mode.</p>
+</div>
+<div id="individual-mode" class="section level2">
+<h2>Individual mode</h2>
+<p><code>mode = &quot;individual&quot;</code> returns <code>draws</code> draws of
+the utility for each row. Each draw combines parameter uncertainty (draw
+d uses one bootstrap fit of the model) and individual variation (a
+profile sampled from that fit). <code>seed</code> makes the draws
+reproducible.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>ind <span class="ot">&lt;-</span> <span class="fu">predict_eq5d</span>(baseline, <span class="at">country =</span> <span class="st">&quot;UK&quot;</span>, <span class="at">mode =</span> <span class="st">&quot;individual&quot;</span>,</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>                    <span class="at">draws =</span> <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">1</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; Using predictor set S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>ind</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; &lt;p2e_result&gt; 60000 rows</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; method: R06_mvop_dim</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; set: S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; value set: UK</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; route: response method, scored under the value set</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; mode: individual</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt; draws: 200</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; bootstrap fits: 200 of 200 converged</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt;   .row .draw utility</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; 1    1     1   1.000</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="co">#&gt; 2    2     1   0.687</span></span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; 3    3     1   0.854</span></span>
+<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a><span class="co">#&gt; 4    4     1   0.837</span></span>
+<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a><span class="co">#&gt; 5    5     1   1.000</span></span>
+<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a><span class="co">#&gt; 6    6     1   1.000</span></span>
+<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a><span class="co">#&gt; ... with 59994 more rows</span></span>
+<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">summary</span>(ind))</span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a><span class="co">#&gt;   .row     mean         sd   lower upper</span></span>
+<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a><span class="co">#&gt; 1    1 0.976495 0.03649465 0.90585 1.000</span></span>
+<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a><span class="co">#&gt; 2    2 0.833960 0.12129758 0.58145 0.959</span></span>
+<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a><span class="co">#&gt; 3    3 0.780500 0.13171291 0.55000 0.959</span></span>
+<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a><span class="co">#&gt; 4    4 0.922570 0.05692069 0.83700 1.000</span></span>
+<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a><span class="co">#&gt; 5    5 0.982325 0.03344010 0.90300 1.000</span></span>
+<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a><span class="co">#&gt; 6    6 0.924905 0.04976786 0.84400 1.000</span></span>
+<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a><span class="fu">dim</span>(<span class="fu">as.matrix</span>(ind))</span>
+<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a><span class="co">#&gt; [1] 300 200</span></span></code></pre></div>
+<p>The result is in long form, one row per input row and draw.
+<code>summary()</code> gives the mean, standard deviation and a 90%
+interval of each row’s draws, and <code>as.matrix()</code> gives a rows
+by draws matrix for your own code. The header line
+<code>bootstrap fits</code> reports how many bootstrap fits were
+attempted when the model was fitted and how many converged; draws and
+intervals are conditional on the converged fits.</p>
+</div>
+<div id="cohort-mode" class="section level2">
+<h2>Cohort mode</h2>
+<p><code>mode = &quot;cohort&quot;</code> returns, for each draw, the mean utility
+of each group named by <code>group</code>. This is the form a
+probabilistic sensitivity analysis needs.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>coh <span class="ot">&lt;-</span> <span class="fu">predict_eq5d</span>(baseline, <span class="at">country =</span> <span class="st">&quot;UK&quot;</span>, <span class="at">mode =</span> <span class="st">&quot;cohort&quot;</span>, <span class="at">group =</span> <span class="st">&quot;arm&quot;</span>,</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>                    <span class="at">draws =</span> <span class="dv">200</span>, <span class="at">seed =</span> <span class="dv">2</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; Using predictor set S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>coh</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; &lt;p2e_result&gt; 400 rows</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; method: R06_mvop_dim</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; set: S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a><span class="co">#&gt; value set: UK</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; route: response method, scored under the value set</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; mode: cohort</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="co">#&gt; draws: 200</span></span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; bootstrap fits: 200 of 200 converged</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt;       arm .draw   n mean_utility</span></span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a><span class="co">#&gt; 1 control     1 150    0.8472867</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a><span class="co">#&gt; 2 control     2 150    0.8577267</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a><span class="co">#&gt; 3 control     3 150    0.8673333</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a><span class="co">#&gt; 4 control     4 150    0.8785400</span></span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a><span class="co">#&gt; 5 control     5 150    0.8740200</span></span>
+<span id="cb6-19"><a href="#cb6-19" tabindex="-1"></a><span class="co">#&gt; 6 control     6 150    0.8827733</span></span>
+<span id="cb6-20"><a href="#cb6-20" tabindex="-1"></a><span class="co">#&gt; ... with 394 more rows</span></span>
+<span id="cb6-21"><a href="#cb6-21" tabindex="-1"></a><span class="fu">summary</span>(coh)</span>
+<span id="cb6-22"><a href="#cb6-22" tabindex="-1"></a><span class="co">#&gt;         arm   n      mean     lower     upper</span></span>
+<span id="cb6-23"><a href="#cb6-23" tabindex="-1"></a><span class="co">#&gt; 1   control 150 0.8668771 0.8474492 0.8855413</span></span>
+<span id="cb6-24"><a href="#cb6-24" tabindex="-1"></a><span class="co">#&gt; 2 treatment 150 0.8668384 0.8498063 0.8818447</span></span></code></pre></div>
+<p><code>summary()</code> gives the mean of the draws and a 95% interval
+for each group. Draw d uses the same bootstrap fit in every group, so
+the difference between the arms can be computed draw by draw with the
+correct correlation:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(coh)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>delta <span class="ot">&lt;-</span> m[<span class="st">&quot;treatment&quot;</span>, ] <span class="sc">-</span> m[<span class="st">&quot;control&quot;</span>, ]</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">quantile</span>(delta, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.5</span>, <span class="fl">0.975</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt;         2.5%          50%        97.5% </span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; -0.022523667 -0.001613333  0.024283500</span></span></code></pre></div>
+<p>Within one call the draws are aligned across all groups and time
+points. Separate calls with the same <code>draws</code> are aligned too,
+whatever the seed; give them different seeds (or none), as here, because
+with the same <code>seed</code> rows in the same position of two calls
+also share their individual random numbers.</p>
+</div>
+<div id="another-country" class="section level2">
+<h2>Another country</h2>
+<p>The response methods score their predictions under the value set of
+any country in the ‘eq5d’ package, or under a value set you supply as a
+table of the 3,125 states (see <code>?p2e_value_set</code>). Here is the
+US value set with the default response method:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>us <span class="ot">&lt;-</span> <span class="fu">predict_eq5d</span>(baseline, <span class="at">country =</span> <span class="st">&quot;USA&quot;</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt; Using predictor set S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>us</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; &lt;p2e_result&gt; 300 rows</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; method: R06_mvop_dim</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; set: S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; value set: USA (US)</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; route: response method, scored under the value set</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; mode: mean</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; draws: none (mean mode)</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;   .row   utility</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; 1    1 0.9591540</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; 2    2 0.8409788</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; 3    3 0.7623944</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; 4    4 0.8756104</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt; 5    5 0.9768553</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt; 6    6 0.9036435</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; ... with 294 more rows</span></span></code></pre></div>
+<p>The direct methods (<code>D03_clad</code> and
+<code>D12_klapproth</code>) predict the utility on the scale of one
+value set, and ship fits for France, Germany and the UK only. For any
+other country they use an isotonic crosswalk from one of those three
+value sets (and say so in a message), or, with
+<code>retrain = TRUE</code>, refit the method on the training data
+rescored under that country’s value set, which is slow.
+<code>family = &quot;direct&quot;</code> selects the default direct method,
+<code>D03_clad</code>:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>us_direct <span class="ot">&lt;-</span> <span class="fu">predict_eq5d</span>(baseline, <span class="at">country =</span> <span class="st">&quot;USA&quot;</span>, <span class="at">family =</span> <span class="st">&quot;direct&quot;</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co">#&gt; Using predictor set S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; Using the iso crosswalk from FR to USA (direct method; set retrain = TRUE to refit)</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>us_direct</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt; &lt;p2e_result&gt; 300 rows</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; method: D03_clad</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; set: S1 (items + pain intensity + age/sex)</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; value set: USA (US)</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; route: iso crosswalk from FR</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; mode: mean</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; draws: none (mean mode)</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt;   .row   utility</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; 1    1 0.9477988</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; 2    2 0.8154648</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; 3    3 0.7644851</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; 4    4 0.8329104</span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; 5    5 0.9843631</span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt; 6    6 0.8915066</span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt; ... with 294 more rows</span></span></code></pre></div>
+</div>
+<div id="the-r09_chain-method" class="section level2">
+<h2>The R09_chain method</h2>
+<p>The response method <code>R09_chain</code> has large fits that are
+not installed with the package. They are archived on Zenodo and
+downloaded once per predictor set, so the code below is not run here.
+<code>R09_chain</code> prefers set S3, which needs T-scores; for
+item-only data such as the example trial it uses S1, so download that
+set instead.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co"># S1 suits item-only data such as the example trial; S3 is the set for</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co"># data with T-scores</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="fu">p2e_download</span>(<span class="st">&quot;R09_chain&quot;</span>, <span class="st">&quot;S1&quot;</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="fu">predict_eq5d</span>(my_data, <span class="at">country =</span> <span class="st">&quot;UK&quot;</span>, <span class="at">method =</span> <span class="st">&quot;R09_chain&quot;</span>)</span></code></pre></div>
+<p>In an interactive session <code>p2e_download()</code> asks before
+downloading. In a non-interactive session it needs
+<code>options(promis2eq5d.allow_download = TRUE)</code>. Each file is
+checked against a published checksum and installed in a user cache
+folder.</p>
+</div>
+<div id="t-scores" class="section level2">
+<h2>T-scores</h2>
+<p>PROMIS T-score conversion tables are not included in this package, so
+the T-score sets (S3, S4 and S3K) need T-score columns in your data (or
+a conversion table, below). Fits on the T-score sets learn their
+parameters (for example spline knots and tree split points) from the
+training T-scores, so some stored parameter values can equal values in a
+conversion table; the package contains no conversion table, and none is
+needed to use these fits. If your data have only the item responses, you
+can supply a conversion table obtained from the HealthMeasures Scoring
+Service (<a href="https://healthmeasures.net/implement/scoring/calculate-scores/" class="uri">https://healthmeasures.net/implement/scoring/calculate-scores/</a>)
+through the <code>tscore_table</code> argument (see
+<code>?p2e_tscores</code>), or supply T-score columns directly. The
+item-level sets S1 and S2 need no table.</p>
+</div>
+<div id="trademarks" class="section level2">
+<h2>Trademarks</h2>
+<p>EQ-5D™ is a trade mark of the EuroQol Research Foundation.</p>
+<p>PROMIS® is a registered trademark of the U.S. Department of Health
+and Human Services. This package is not affiliated with or endorsed by
+HHS, the PROMIS Health Organization, HealthMeasures or the EuroQol
+Research Foundation.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
