@@ -2,7 +2,7 @@ Package: promis2eq5d
 Title: Map 'PROMIS' Profiles to 'EQ-5D' Utilities with Uncertainty
 URL: https://github.com/alepigna12/promis2eq5d
 BugReports: https://github.com/alepigna12/promis2eq5d/issues
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person("Alessio", "Pignatelli", email = "apignat1@jh.edu", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0009-0005-5728-0001")),
@@ -28,11 +28,11 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2026-11-15 22:59:17 UTC; Alessio
+Packaged: 2026-12-09 17:03:39 UTC; Alessio
 Author: Alessio Pignatelli [aut, cre, cph] (ORCID:
     <https://orcid.org/0009-0005-5728-0001>),
   Davide Boccaccio [aut, cph] (ORCID:
     <https://orcid.org/0009-0003-5654-5907>)
 Maintainer: Alessio Pignatelli <apignat1@jh.edu>
 Repository: CRAN
-Date/Publication: 2026-12-09 09:10:02 UTC
+Date/Publication: 2026-12-11 09:10:02 UTC
